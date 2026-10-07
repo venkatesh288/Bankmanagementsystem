@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Loan Application</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+       <div class="navbar">
+
+    <div class="bankname">
+    <img src="images/logo.png" alt="ABC Bank Logo" class="logo">
+    <span>ABC BANK</span>
+</div>
+
+    <div class="navmenu">
+        <a href="ProfileServlet">Profile</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Logout</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+<h1>Loan Application</h1>
+
+<form action="LoanServlet" method="post">
+
+<select name="loanType" required>
+
+<option value="">-- Select Loan Type --</option>
+
+<option value="Personal Loan">Personal Loan</option>
+
+<option value="Home Loan">Home Loan</option>
+
+<option value="Education Loan">Education Loan</option>
+
+<option value="Vehicle Loan">Vehicle Loan</option>
+
+</select>
+
+<br><br>
+
+<input type="number"
+       name="amount"
+       placeholder="Loan Amount"
+       min="1"
+       required>
+
+<br><br>
+
+<button type="submit">Apply Loan</button>
+
+</form>
+
+<br>
+
+<a href="dashboard.html">
+<button type="button">Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Account</h1>
+
+    <form action="AccountServlet" method="post">
+
+        <input type="text"
+               name="name"
+               placeholder="Customer Name"
+               required><br><br>
+
+        <input type="text"
+               name="mobile"
+               placeholder="Mobile Number"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               minlength="10"
+               required><br><br>
+
+        <input type="text"
+               name="aadhar"
+               placeholder="Aadhaar Number"
+               pattern="[0-9]{12}"
+               maxlength="12"
+               minlength="12"
+               title="Enter a valid 12-digit Aadhaar Number"
+               required><br><br>
+
+        <input type="email"
+               name="email"
+               placeholder="Email"
+               required><br><br>
+
+        <input type="password"
+               name="password"
+               placeholder="Create Password (Minimum 8 Characters)"
+               minlength="8"
+               required><br><br>
+
+        <input type="text"
+               name="address"
+               placeholder="Address"
+               required><br><br>
+
+        <select name="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="Savings">Savings Account</option>
+            <option value="Current">Current Account</option>
+        </select>
+
+        <br><br>
+
+        <input type="number"
+               name="deposit"
+               placeholder="Initial Deposit"
+               min="0"
+               required><br><br>
+
+        <button type="submit">Create Account</button>
+
+        <br><br>
+
+        <button type="button" onclick="location.href='index.html'">
+            Back
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
