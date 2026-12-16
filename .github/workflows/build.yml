@@ -1,0 +1,29 @@
+name: Build Bank Management System
+
+on:
+  push:
+    branches:
+      - deployment/render-tomcat
+  pull_request:
+    branches:
+      - deployment/render-tomcat
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build WAR
+        run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Upload WAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bank-management-system-war
+          path: target/bank-management-system.war
