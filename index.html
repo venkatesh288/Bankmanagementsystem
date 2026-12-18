@@ -4,7 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ABC Bank | Welcome</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=abc-home-2">
+  <style>
+    .home-card { width:min(100%,520px); }
+    .home-info-section { margin-top:26px; padding-top:22px; border-top:1px solid #e7ebf0; }
+    .home-info-section h2 { margin:0 0 5px; color:#1F3A5F; font-size:17px; text-align:left; }
+    .home-info-intro { margin:0 0 14px; color:#778397; font-size:13px; line-height:1.5; }
+    nav.home-info-links {
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:9px;
+      width:100%;
+      margin:0;
+    }
+    nav.home-info-links a {
+      display:flex !important;
+      align-items:center;
+      min-height:44px;
+      margin:0 !important;
+      padding:10px 12px;
+      border:1px solid #e2e7ee;
+      border-radius:9px;
+      background:#f8fafc;
+      color:#1F3A5F !important;
+      text-decoration:none !important;
+      font-size:13px;
+      font-weight:700;
+      line-height:1.35;
+      white-space:normal;
+      box-sizing:border-box;
+    }
+    nav.home-info-links a:hover { background:#f8eeee; border-color:#7A1F2B; color:#7A1F2B !important; }
+    @media(max-width:420px) {
+      nav.home-info-links { grid-template-columns:1fr; }
+      .home-card { padding:24px 19px; }
+    }
+  </style>
 </head>
 <body class="auth-page">
   <main class="auth-card home-card">
