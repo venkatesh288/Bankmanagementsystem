@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpSession;
 @WebFilter(urlPatterns = {
     "/AccountServlet", "/DepositServlet", "/WithdrawServlet", "/TransferServlet",
     "/LoanServlet", "/TransactionServlet", "/ProfileServlet", "/EmployeeDashboardServlet",
-    "/BlockCardServlet", "/ChangePasswordServlet", "/CustomerComplaintServlet"
+    "/BlockCardServlet", "/ChangePasswordServlet", "/CustomerComplaintServlet", "/LoanApprovalServlet"
 })
 public class RoleAuthorizationFilter implements Filter {
     @Override public void init(FilterConfig config) { }
@@ -37,7 +37,8 @@ public class RoleAuthorizationFilter implements Filter {
                 || "/ChangePasswordServlet".equals(path) || "/CustomerComplaintServlet".equals(path));
         boolean employeeAllowed = "EMPLOYEE".equals(role)
             && ("/AccountServlet".equals(path) || "/DepositServlet".equals(path)
-                || "/WithdrawServlet".equals(path) || "/EmployeeDashboardServlet".equals(path));
+                || "/WithdrawServlet".equals(path) || "/EmployeeDashboardServlet".equals(path)
+                || "/LoanApprovalServlet".equals(path));
         if (customerAllowed || employeeAllowed) {
             chain.doFilter(request, response);
             return;
