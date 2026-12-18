@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC Bank | Employee Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand-mark">ABC</div>
+    <p class="eyebrow">ABC BANK STAFF PORTAL</p>
+    <h1>Employee Login</h1>
+    <p class="muted">Sign in with your employee credentials.</p>
+    <form action="EmployeeLoginServlet" method="post" autocomplete="on">
+      <label for="empId">Employee ID</label>
+      <input id="empId" name="empId" type="text" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary-button">Employee sign in</button>
+    </form>
+    <a class="text-link" href="login.html">Customer login</a>
+    <a class="text-link" href="index.html">Back to home</a>
+  </main>
+</body>
+</html>
