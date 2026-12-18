@@ -482,3 +482,54 @@ body.info-page:has(.info-table-wrap) { background-position:center 35%; }
 @media(max-width:650px) {
   body.auth-page,body:not(.auth-page):not(.info-page),body.info-page { background-attachment:scroll;background-position:center; }
 }
+
+
+/* Neat homepage information links */
+.home-card { width:min(100%,520px); }
+.home-info-section {
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid #e7ebf0;
+}
+.home-info-section h2 {
+  margin:0 0 5px;
+  color:var(--bank-navy);
+  font-size:17px;
+  text-align:left;
+}
+.home-info-intro {
+  margin:0 0 14px;
+  color:#778397;
+  font-size:13px;
+  line-height:1.5;
+}
+.home-info-links {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.home-info-links a {
+  display:flex;
+  align-items:center;
+  min-height:42px;
+  padding:10px 12px;
+  border:1px solid #e2e7ee;
+  border-radius:9px;
+  background:#f8fafc;
+  color:var(--bank-navy);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.35;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.home-info-links a:hover {
+  background:#f8eeee;
+  border-color:var(--bank-maroon);
+  color:var(--bank-maroon);
+  transform:translateY(-1px);
+}
+@media(max-width:420px) {
+  .home-info-links { grid-template-columns:1fr; }
+  .home-card { padding:24px 19px; }
+}
