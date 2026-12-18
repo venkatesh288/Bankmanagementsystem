@@ -452,3 +452,33 @@ body:not(.auth-page):not(.info-page) .dashboard-actions .action-link:hover {
   body:not(.auth-page):not(.info-page) .venky { width:94%; margin:22px auto; padding:20px; }
   body:not(.auth-page):not(.info-page) table { display:block; overflow-x:auto; white-space:nowrap; }
 }
+
+
+/* ABC Bank photographic backgrounds: page-specific crops and overlays.
+   Uses the existing images/bank.jpg so no external image host is required. */
+body.auth-page {
+  background-image:linear-gradient(115deg,rgba(31,58,95,.76),rgba(122,31,43,.58)),url("../images/bank.jpg");
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+body.auth-page:has(a[href="employee-login.html"]) { background-position:left center; }
+body.auth-page:has(form[action="EmployeeLoginServlet"]) { background-position:right center; }
+
+body:not(.auth-page):not(.info-page) {
+  background-image:linear-gradient(120deg,rgba(244,246,249,.88),rgba(245,240,238,.86)),url("../images/bank.jpg");
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+body:has(.dashboard-card) { background-image:linear-gradient(120deg,rgba(239,244,250,.88),rgba(248,241,240,.90)),url("../images/bank.jpg");background-position:left center; }
+body:has(form[action="AccountServlet"]),body:has(form[action="DepositServlet"]),body:has(form[action="WithdrawServlet"]) { background-image:linear-gradient(120deg,rgba(31,58,95,.22),rgba(122,31,43,.16)),url("../images/bank.jpg");background-position:right center; }
+body:has(form[action="LoanServlet"]),body:has(form[action="TransferServlet"]) { background-image:linear-gradient(120deg,rgba(239,244,250,.90),rgba(248,241,240,.88)),url("../images/bank.jpg");background-position:center 30%; }
+body:has(table) { background-image:linear-gradient(120deg,rgba(238,243,248,.92),rgba(247,247,247,.88)),url("../images/bank.jpg");background-position:center; }
+body:has(.branch-service-card),body:has(form[action="CustomerComplaintServlet"]) { background-image:linear-gradient(120deg,rgba(122,31,43,.17),rgba(31,58,95,.19)),url("../images/bank.jpg");background-position:center bottom; }
+
+body.info-page {
+  background-image:linear-gradient(120deg,rgba(238,243,248,.91),rgba(248,241,240,.89)),url("../images/bank.jpg");
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+body.info-page:has(.faq-list),body.info-page:has(.info-grid) { background-position:right center; }
+body.info-page:has(.info-table-wrap) { background-position:center 35%; }
+@media(max-width:650px) {
+  body.auth-page,body:not(.auth-page):not(.info-page),body.info-page { background-attachment:scroll;background-position:center; }
+}
