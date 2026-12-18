@@ -281,3 +281,174 @@ h1 { color:var(--bank-navy); }
 .info-footer div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
 .info-footer p{font-size:13px;color:#c4cedb;margin:8px 0 0}
 @media(max-width:600px){.info-header{align-items:flex-start}.info-nav{width:100%}.info-nav a{padding:7px 8px}.info-main{margin-top:30px}.info-panel{border-radius:12px}}
+
+
+/* =========================================================
+   SITE-WIDE ABC BANK THEME
+   Keeps the homepage palette consistent across legacy pages.
+========================================================= */
+body:not(.auth-page):not(.info-page) {
+  min-height:100vh;
+  background:linear-gradient(135deg,#f5f0ee 0%,#e9eef5 100%);
+  background-image:none;
+  color:var(--bank-ink);
+  line-height:1.6;
+}
+body:not(.auth-page):not(.info-page) .navbar {
+  position:sticky;
+  top:0;
+  height:auto;
+  min-height:70px;
+  padding:12px clamp(16px,4vw,48px);
+  background:var(--bank-navy);
+  box-shadow:0 4px 18px rgba(31,58,95,.12);
+  flex-wrap:wrap;
+  gap:10px;
+}
+body:not(.auth-page):not(.info-page) .bankname {
+  font-size:24px;
+  letter-spacing:.5px;
+}
+body:not(.auth-page):not(.info-page) .navmenu {
+  gap:6px;
+  flex-wrap:wrap;
+}
+body:not(.auth-page):not(.info-page) .navmenu a {
+  font-size:14px;
+  margin:0;
+  padding:9px 13px;
+  border-radius:8px;
+}
+body:not(.auth-page):not(.info-page) .navmenu a:hover {
+  background:rgba(255,255,255,.15);
+  color:#fff;
+}
+body:not(.auth-page):not(.info-page) .container,
+body:not(.auth-page):not(.info-page) .venky {
+  width:min(92%,900px);
+  margin:42px auto;
+  padding:clamp(22px,4vw,38px);
+  background:#fff;
+  border:1px solid #e3e8ef;
+  border-radius:18px;
+  box-shadow:0 12px 34px rgba(31,58,95,.08);
+  text-align:left;
+}
+body:not(.auth-page):not(.info-page) .container h1,
+body:not(.auth-page):not(.info-page) .venky h1 {
+  color:var(--bank-navy);
+  font-size:clamp(26px,4vw,34px);
+  margin:0 0 14px;
+}
+body:not(.auth-page):not(.info-page) .container h2,
+body:not(.auth-page):not(.info-page) .venky h2 {
+  color:var(--bank-navy);
+  margin:22px 0 12px;
+}
+body:not(.auth-page):not(.info-page) .container p,
+body:not(.auth-page):not(.info-page) .venky p {
+  color:#66758a;
+}
+body:not(.auth-page):not(.info-page) .container label,
+body:not(.auth-page):not(.info-page) .venky label {
+  display:block;
+  color:var(--bank-ink);
+  font-weight:700;
+  margin:14px 0 6px;
+}
+body:not(.auth-page):not(.info-page) .container input,
+body:not(.auth-page):not(.info-page) .container select,
+body:not(.auth-page):not(.info-page) .container textarea,
+body:not(.auth-page):not(.info-page) .venky input,
+body:not(.auth-page):not(.info-page) .venky select,
+body:not(.auth-page):not(.info-page) .venky textarea {
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #d5dce5;
+  border-radius:9px;
+  background:#fff;
+  color:var(--bank-ink);
+  font:15px Arial,Helvetica,sans-serif;
+  margin:0 0 10px;
+}
+body:not(.auth-page):not(.info-page) .container input:focus,
+body:not(.auth-page):not(.info-page) .container select:focus,
+body:not(.auth-page):not(.info-page) .container textarea:focus,
+body:not(.auth-page):not(.info-page) .venky input:focus {
+  outline:3px solid rgba(122,31,43,.12);
+  border-color:var(--bank-maroon);
+}
+body:not(.auth-page):not(.info-page) .container button,
+body:not(.auth-page):not(.info-page) .venky button,
+body:not(.auth-page):not(.info-page) button {
+  width:auto;
+  min-width:150px;
+  padding:12px 20px;
+  margin:8px 8px 8px 0;
+  border:0;
+  border-radius:9px;
+  background:var(--bank-maroon);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+body:not(.auth-page):not(.info-page) button:hover { background:#621923; }
+body:not(.auth-page):not(.info-page) table {
+  width:100%;
+  margin:18px 0;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+}
+body:not(.auth-page):not(.info-page) table th {
+  background:var(--bank-navy);
+  color:#fff;
+  padding:13px;
+  text-align:left;
+}
+body:not(.auth-page):not(.info-page) table td {
+  padding:12px;
+  border:1px solid #e5e9ef;
+  text-align:left;
+  color:#344258;
+}
+body:not(.auth-page):not(.info-page) table tr:nth-child(even) { background:#f7f8fa; }
+body:not(.auth-page):not(.info-page) .container a,
+body:not(.auth-page):not(.info-page) .venky a {
+  color:var(--bank-maroon);
+  font-weight:700;
+}
+body:not(.auth-page):not(.info-page) .container .text-link {
+  display:inline-block;
+  text-align:left;
+}
+body:not(.auth-page):not(.info-page) .container .primary-button {
+  display:inline-block;
+  width:auto;
+  color:#fff;
+  background:var(--bank-maroon);
+}
+body:not(.auth-page):not(.info-page) .container .primary-button:hover { color:#fff; }
+body:not(.auth-page):not(.info-page) .dashboard-card {
+  width:min(92%,1000px);
+  margin:42px auto;
+}
+body:not(.auth-page):not(.info-page) .dashboard-actions .action-link {
+  color:var(--bank-navy);
+  text-decoration:none;
+}
+body:not(.auth-page):not(.info-page) .dashboard-actions .action-link:hover {
+  color:var(--bank-maroon);
+  border-color:var(--bank-maroon);
+}
+@media(max-width:650px) {
+  body:not(.auth-page):not(.info-page) .navbar { align-items:flex-start; }
+  body:not(.auth-page):not(.info-page) .bankname { font-size:20px; }
+  body:not(.auth-page):not(.info-page) .navmenu { width:100%; }
+  body:not(.auth-page):not(.info-page) .navmenu a { font-size:13px; padding:7px 9px; }
+  body:not(.auth-page):not(.info-page) .container,
+  body:not(.auth-page):not(.info-page) .venky { width:94%; margin:22px auto; padding:20px; }
+  body:not(.auth-page):not(.info-page) table { display:block; overflow-x:auto; white-space:nowrap; }
+}
