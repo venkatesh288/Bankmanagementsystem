@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC Bank | Visit Your Branch</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .branch-service-card{max-width:720px;margin:7vh auto;padding:clamp(26px,5vw,48px);background:#fff;border:1px solid #e3e8ef;border-radius:18px;box-shadow:0 12px 34px rgba(31,58,95,.08);text-align:center}
+    .branch-service-icon{width:64px;height:64px;margin:0 auto 20px;border-radius:18px;background:#f8eeee;color:#7A1F2B;display:grid;place-items:center;font-size:30px}
+    .branch-service-card h1{color:#1F3A5F;margin-bottom:14px}
+    .branch-service-card p{color:#586579;line-height:1.75}
+    .branch-service-card .branch-note{ text-align:left }
+    .branch-service-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .branch-service-actions a{display:inline-block;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:700;background:#7A1F2B;color:#fff}
+    .branch-service-actions a.secondary{background:#1F3A5F}
+  </style>
+</head>
+<body>
+  <main class="branch-service-card">
+    <div class="branch-service-icon" aria-hidden="true">🏦</div>
+    <p class="eyebrow">ABC BANK • BRANCH SERVICE</p>
+    <h1 id="service-title">Please visit your nearest ABC Bank branch</h1>
+    <p id="service-message">Cash deposit and withdrawal services are handled by authorized bank employees at the branch. These services are not available through customer login.</p>
+    <div class="branch-note">
+      <strong>What should I do?</strong><br>
+      Please visit your nearest ABC Bank branch and ask the bank staff for help with your cash transaction. Carry your bank account details and a valid identity document.
+    </div>
+    <div class="branch-service-actions">
+      <a href="DashboardRedirectServlet" class="secondary">Back to my dashboard</a>
+      <a href="contact.html">Contact ABC Bank</a>
+    </div>
+  </main>
+  <script>
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service === "deposit") {
+      document.getElementById("service-title").textContent = "Cash deposits are available at your nearest branch";
+      document.getElementById("service-message").textContent = "Customer accounts cannot make cash deposits online. Please visit your nearest ABC Bank branch and an authorized employee will assist you.";
+    } else if (service === "withdrawal") {
+      document.getElementById("service-title").textContent = "Cash withdrawals are available at your nearest branch";
+      document.getElementById("service-message").textContent = "Customer accounts cannot make cash withdrawals online. Please visit your nearest ABC Bank branch and an authorized employee will assist you.";
+    }
+  </script>
+</body>
+</html>
