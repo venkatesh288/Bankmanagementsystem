@@ -196,3 +196,45 @@ a{
     height:40px;
     object-fit:contain;
 } */
+
+/* ABC Bank refreshed passbook-style authentication and dashboards */
+:root { --bank-maroon:#7A1F2B; --bank-navy:#1F3A5F; --bank-ink:#243247; }
+.auth-page {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:28px; background:linear-gradient(135deg,#f5f0ee 0%,#e9eef5 100%);
+  background-image:none;
+}
+.auth-card {
+  width:min(100%,440px); padding:38px; border-radius:18px; background:#fff;
+  box-shadow:0 18px 55px rgba(31,58,95,.13); text-align:left;
+}
+.brand-mark {
+  width:58px;height:58px;border-radius:16px;background:var(--bank-maroon);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;letter-spacing:1px;margin-bottom:22px;
+}
+.eyebrow { color:var(--bank-maroon);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:10px; }
+.auth-card h1,.dashboard-card h1 { color:var(--bank-navy);font-size:30px;margin-bottom:10px; }
+.muted { color:#66758a;line-height:1.6; }
+.auth-card label,.container label { display:block;text-align:left;color:var(--bank-ink);font-weight:700;margin:15px 0 6px; }
+.auth-card input,.container input,.container select {
+  width:100%;padding:13px 14px;border:1px solid #d5dce5;border-radius:9px;
+  margin:0 0 10px;font-size:15px;background:#fff;
+}
+.primary-button,.secondary-button {
+  display:block;width:100%;padding:14px 18px;border:0;border-radius:9px;
+  text-align:center;font-weight:700;text-decoration:none;margin:16px 0 8px;cursor:pointer;
+}
+.primary-button { background:var(--bank-maroon);color:#fff; }
+.primary-button:hover { background:#621923;color:#fff; }
+.secondary-button { background:var(--bank-navy);color:#fff; }
+.text-link { display:block;text-align:center;color:var(--bank-navy);font-weight:700;margin:14px 0;text-decoration:none; }
+.branch-note { margin:22px 0 12px;padding:14px;border-left:3px solid var(--bank-maroon);background:#faf5f4;color:#586579;line-height:1.5;font-size:14px; }
+.dashboard-card { width:min(92%,900px);margin:110px auto 45px;text-align:left; }
+.dashboard-actions { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:24px; }
+.action-link { display:block;padding:18px;border:1px solid #e0e5ec;border-radius:12px;background:#fff;color:var(--bank-navy);font-weight:700;box-shadow:0 4px 14px rgba(31,58,95,.05); }
+.action-link:hover { border-color:var(--bank-maroon); }
+.staff-tag { display:inline-block;padding:4px 7px;border-radius:5px;background:#f6e9eb;color:var(--bank-maroon);font-size:10px;font-weight:800;letter-spacing:.5px; }
+.navbar { background:var(--bank-navy); }
+h1 { color:var(--bank-navy); }
+@media(max-width:560px) { .auth-card{padding:26px 22px}.navbar{padding:0 16px}.bankname{font-size:22px}.navmenu a{font-size:14px;margin-left:8px;padding:8px} }
