@@ -246,3 +246,38 @@ h1 { color:var(--bank-navy); }
 .container form button { background:var(--bank-maroon); }
 .container table { overflow-wrap:anywhere; }
 .action-button { box-sizing:border-box; }
+
+/* Responsive information-page template shared by the public information pages */
+.info-page{min-height:100vh;background:#f4f6f9;background-image:none;color:#263449;line-height:1.65}
+.info-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(18px,5vw,64px);background:var(--bank-navy);color:#fff;flex-wrap:wrap}
+.info-brand{display:flex;align-items:center;gap:12px;color:#fff;font-size:22px;font-weight:800;text-decoration:none}
+.info-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bank-maroon);color:#fff;font-size:14px}
+.info-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.info-nav a,.info-footer a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:7px;font-size:14px;font-weight:700}
+.info-nav a:hover{background:rgba(255,255,255,.14)}
+.info-main{width:min(100% - 36px,1000px);margin:48px auto 60px}
+.info-kicker{color:var(--bank-maroon);font-size:12px;font-weight:800;letter-spacing:1.8px;margin-bottom:8px}
+.info-main h1{font-size:clamp(30px,5vw,42px);margin:0 0 12px;color:var(--bank-navy)}
+.info-lead{font-size:18px;color:#657286;max-width:760px}
+.info-panel{background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:clamp(20px,4vw,34px);margin:22px 0;box-shadow:0 8px 24px rgba(31,58,95,.05)}
+.info-panel h2{color:var(--bank-navy);font-size:20px;margin:20px 0 8px}
+.info-panel h2:first-child{margin-top:0}
+.info-panel p{color:#4d5b6e;line-height:1.75;margin:0 0 16px}
+.info-panel a{color:var(--bank-maroon);font-weight:700}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.info-grid .info-panel{margin:0}
+.info-list{padding-left:22px;color:#4d5b6e;line-height:1.9}
+.info-note{padding:16px 18px;border-left:4px solid var(--bank-maroon);background:#f8eeee;border-radius:8px;color:#62444a;margin:22px 0}
+.info-button{display:inline-block;background:var(--bank-maroon);color:#fff!important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:9px;margin:8px 0}
+.info-table-wrap{overflow-x:auto}
+.info-table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff}
+.info-table th{background:var(--bank-navy);color:#fff;text-align:left;padding:13px}
+.info-table td{padding:13px;border:1px solid #e0e5ec;text-align:left}
+.faq-list details{padding:17px 0;border-bottom:1px solid #e5e9ef}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{cursor:pointer;color:var(--bank-navy);font-weight:800}
+.faq-list details p{margin:12px 0 0}
+.info-footer{background:#182d49;color:#e8edf5;padding:26px clamp(18px,5vw,64px);text-align:center}
+.info-footer div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.info-footer p{font-size:13px;color:#c4cedb;margin:8px 0 0}
+@media(max-width:600px){.info-header{align-items:flex-start}.info-nav{width:100%}.info-nav a{padding:7px 8px}.info-main{margin-top:30px}.info-panel{border-radius:12px}}
