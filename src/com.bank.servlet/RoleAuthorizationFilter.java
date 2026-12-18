@@ -43,6 +43,15 @@ public class RoleAuthorizationFilter implements Filter {
             chain.doFilter(request, response);
             return;
         }
+
+        // Give customers a friendly branch-service message instead of Tomcat's raw 403 page.
+        if ("CUSTOMER".equals(role)
+                && ("/DepositServlet".equals(path) || "/WithdrawServlet".equals(path))) {
+            String service = "/DepositServlet".equals(path) ? "deposit" : "withdrawal";
+            res.sendRedirect(req.getContextPath() + "/branch-service.html?service=" + service);
+            return;
+        }
+
         if ("EMPLOYEE".equals(role)) res.sendRedirect(req.getContextPath() + "/employee-login.html");
         else if ("CUSTOMER".equals(role)) res.sendError(HttpServletResponse.SC_FORBIDDEN, "This action is not available for customer accounts.");
         else res.sendRedirect(req.getContextPath() + "/login.html");
