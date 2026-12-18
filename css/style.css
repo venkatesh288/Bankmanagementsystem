@@ -533,3 +533,40 @@ body.info-page:has(.info-table-wrap) { background-position:center 35%; }
   .home-info-links { grid-template-columns:1fr; }
   .home-card { padding:24px 19px; }
 }
+
+
+/* Customer dashboard: clean premium backdrop (replace busy pale bank photo). */
+body:has(.dashboard-card) {
+  min-height:100vh;
+  background-color:#14243a !important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(94,126,158,.26) 0,transparent 38%),
+    radial-gradient(ellipse at 88% 82%,rgba(122,31,43,.30) 0,transparent 36%),
+    linear-gradient(135deg,#101d30 0%,#1d3552 52%,#342334 100%) !important;
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+body:has(.dashboard-card) .dashboard-card {
+  background:rgba(255,255,255,.98);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:20px;
+  box-shadow:0 24px 65px rgba(0,0,0,.24);
+  padding:38px;
+}
+body:has(.dashboard-card) .dashboard-actions .action-link {
+  background:#fff;
+  border:1px solid #e1e6ed;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(25,43,65,.045);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+body:has(.dashboard-card) .dashboard-actions .action-link:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(25,43,65,.10);
+  border-color:#7A1F2B;
+}
+@media(max-width:650px) {
+  body:has(.dashboard-card) { background-attachment:scroll; }
+  body:has(.dashboard-card) .dashboard-card { padding:24px 19px; margin:28px auto; }
+}
