@@ -238,3 +238,11 @@ a{
 .navbar { background:var(--bank-navy); }
 h1 { color:var(--bank-navy); }
 @media(max-width:560px) { .auth-card{padding:26px 22px}.navbar{padding:0 16px}.bankname{font-size:22px}.navmenu a{font-size:14px;margin-left:8px;padding:8px} }
+
+/* Consistent form and table layouts for the new account pages */
+.container textarea { width:100%; min-height:130px; padding:13px 14px; border:1px solid #d5dce5; border-radius:9px; font:15px Arial,sans-serif; resize:vertical; }
+.container a { color:var(--bank-navy); font-weight:700; }
+.container form { margin-top:18px; }
+.container form button { background:var(--bank-maroon); }
+.container table { overflow-wrap:anywhere; }
+.action-button { box-sizing:border-box; }
