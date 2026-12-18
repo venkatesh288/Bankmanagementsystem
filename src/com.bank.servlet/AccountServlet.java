@@ -1,12 +1,12 @@
 package com.bank.servlet;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
 import com.bank.db.DBConnection;
-
+import com.bank.util.PasswordUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,156 +15,54 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/AccountServlet")
 public class AccountServlet extends HttpServlet {
-
     @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         response.sendRedirect("account.html");
     }
 
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
-
+        String empId = (String) request.getSession().getAttribute("employeeId");
+        if (empId == null || !"EMPLOYEE".equals(request.getSession().getAttribute("role"))) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+        String name=request.getParameter("name"), mobile=request.getParameter("mobile"),
+               aadhar=request.getParameter("aadhar"), email=request.getParameter("email"),
+               password=request.getParameter("password"), address=request.getParameter("address"),
+               accountType=request.getParameter("accountType");
+        BigDecimal initial;
         try {
+            initial = new BigDecimal(request.getParameter("deposit"));
+            if (initial.signum() < 0 || initial.scale() > 2) throw new IllegalArgumentException();
+            if (name==null || name.isBlank() || mobile==null || aadhar==null || email==null ||
+                password==null || password.length()<8 || address==null || accountType==null ||
+                !(accountType.equals("Savings") || accountType.equals("Current"))) throw new IllegalArgumentException();
+        } catch (Exception ex) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Please check all fields and enter a valid initial deposit and password.");
+            return;
+        }
 
-            String name = request.getParameter("name");
-            String mobile = request.getParameter("mobile");
-            String aadhar = request.getParameter("aadhar");
-            String email = request.getParameter("email");
-            String password = request.getParameter("password");
-            String address = request.getParameter("address");
-            String accountType = request.getParameter("accountType");
-            double deposit = Double.parseDouble(request.getParameter("deposit"));
-
-            Connection con = DBConnection.getConnection();
-
-            if (con == null) {
-                response.getWriter().println("<h2>Database Connection Failed!</h2>");
-                return;
+        String sql = "INSERT INTO customer(name,mobile,aadhar,email,password,address,account_type,deposit,created_by) VALUES(?,?,?,?,?,?,?,?,?)";
+        try (Connection con=DBConnection.getConnection();
+             PreparedStatement ps=con.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1,name.trim()); ps.setString(2,mobile.trim()); ps.setString(3,aadhar.trim());
+            ps.setString(4,email.trim().toLowerCase()); ps.setString(5,PasswordUtil.hash(password));
+            ps.setString(6,address.trim()); ps.setString(7,accountType); ps.setBigDecimal(8,initial);
+            ps.setString(9,empId);
+            ps.executeUpdate();
+            try (ResultSet keys=ps.getGeneratedKeys()) {
+                long accountNo=keys.next()?keys.getLong(1):-1;
+                response.getWriter().println("<!doctype html><html><head><meta charset='UTF-8'><link rel='stylesheet' href='css/style.css'></head><body><main class='container'><h1>Account created</h1><p>Customer account number: <strong>"+accountNo+"</strong></p><p>Give this account number to the customer securely.</p><a href='employee-dashboard.html'>Back to employee dashboard</a></main></body></html>");
             }
-
-            // Check duplicate mobile number
-            String checkSql = "SELECT * FROM customer WHERE mobile=?";
-            PreparedStatement checkPs = con.prepareStatement(checkSql);
-            checkPs.setString(1, mobile);
-
-            ResultSet rs = checkPs.executeQuery();
-
-            if (rs.next()) {
-
-                response.getWriter().println("<html>");
-                response.getWriter().println("<head>");
-                response.getWriter().println("<title>ABC Bank</title>");
-                response.getWriter().println("<link rel='stylesheet' href='css/style.css'>");
-                response.getWriter().println("</head>");
-                response.getWriter().println("<body>");
-
-                response.getWriter().println("<div class='container'>");
-
-                response.getWriter().println("<h2 style='color:red;'>Mobile Number Already Exists!</h2>");
-                response.getWriter().println("<p>Please use another Mobile Number.</p>");
-                response.getWriter().println("<br>");
-                response.getWriter().println("<a href='account.html'><button>Back</button></a>");
-
-                response.getWriter().println("</div>");
-                response.getWriter().println("</body>");
-                response.getWriter().println("</html>");
-
-                rs.close();
-                checkPs.close();
-                con.close();
-                return;
-            }
-
-            rs.close();
-            checkPs.close();
-
-            // Insert customer
-            String sql = "INSERT INTO customer(name,mobile,aadhar,email,password,address,account_type,deposit) VALUES(?,?,?,?,?,?,?,?)";
-
-            PreparedStatement ps = con.prepareStatement(sql);
-
-            ps.setString(1, name);
-            ps.setString(2, mobile);
-            ps.setString(3, aadhar);
-            ps.setString(4, email);
-            ps.setString(5, password);
-            ps.setString(6, address);
-            ps.setString(7, accountType);
-            ps.setDouble(8, deposit);
-
-            int rows = ps.executeUpdate();
-
-            ps.close();
-            con.close();
-
-            if (rows > 0) {
-
-                response.getWriter().println("<html>");
-                response.getWriter().println("<head>");
-                response.getWriter().println("<title>ABC Bank</title>");
-                response.getWriter().println("<link rel='stylesheet' href='css/style.css'>");
-
-                // Redirect after 3 seconds
-                response.getWriter().println("<meta http-equiv='refresh' content='3;URL=login.html'>");
-
-                response.getWriter().println("</head>");
-                response.getWriter().println("<body>");
-
-                response.getWriter().println("<div class='container'>");
-
-                response.getWriter().println("<h1>ABC BANK</h1>");
-
-                response.getWriter().println("<h2 style='color:green;'>Account Created Successfully!</h2>");
-
-                response.getWriter().println("<p>Your account has been created successfully.</p>");
-
-                response.getWriter().println("<p>Redirecting to Login Page...</p>");
-
-                response.getWriter().println("<br>");
-
-                response.getWriter().println("<a href='login.html'>");
-                response.getWriter().println("<button>Login Now</button>");
-                response.getWriter().println("</a>");
-
-                response.getWriter().println("</div>");
-
-                response.getWriter().println("</body>");
-                response.getWriter().println("</html>");
-
-            } else {
-
-                response.getWriter().println("<html>");
-                response.getWriter().println("<head>");
-                response.getWriter().println("<title>ABC Bank</title>");
-                response.getWriter().println("<link rel='stylesheet' href='css/style.css'>");
-                response.getWriter().println("</head>");
-                response.getWriter().println("<body>");
-
-                response.getWriter().println("<div class='container'>");
-
-                response.getWriter().println("<h2 style='color:red;'>Account Creation Failed!</h2>");
-
-                response.getWriter().println("<br>");
-
-                response.getWriter().println("<a href='account.html'>");
-                response.getWriter().println("<button>Back</button>");
-                response.getWriter().println("</a>");
-
-                response.getWriter().println("</div>");
-
-                response.getWriter().println("</body>");
-                response.getWriter().println("</html>");
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace(response.getWriter());
+        } catch (java.sql.SQLIntegrityConstraintViolationException ex) {
+            response.sendError(HttpServletResponse.SC_CONFLICT,"Mobile, Aadhaar or email is already registered.");
+        } catch (Exception ex) {
+            throw new ServletException("Could not create customer account.",ex);
         }
     }
 }
