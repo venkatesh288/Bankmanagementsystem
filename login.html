@@ -1,46 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-    <title>Customer Login</title>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css?v=2">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC Bank | Customer Login</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
-<body>
-
-<div class="container">
-
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand-mark">ABC</div>
+    <p class="eyebrow">ABC BANK</p>
     <h1>Customer Login</h1>
-
-    <form action="LoginServlet" method="post">
-
-        <input type="text"
-               name="username"
-               placeholder="Email or Mobile"
-               required>
-
-        <br><br>
-
-        <input type="password"
-               name="password"
-               placeholder="Password"
-               required>
-
-        <br><br>
-
-        <button type="submit">Login</button>
-
-        <br><br>
-
-        <button type="button" onclick="location.href='index.html'">
-            Back
-        </button>
-
+    <p class="muted">Access your account passbook securely.</p>
+    <form action="LoginServlet" method="post" autocomplete="on">
+      <label for="accountNumber">Account number</label>
+      <input id="accountNumber" name="accountNumber" type="text" inputmode="numeric" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary-button">Sign in</button>
     </form>
-
-</div>
-
+    <p class="branch-note">New customer? Please visit your nearest ABC Bank branch to open an account.</p>
+    <a class="text-link" href="employee-login.html">Employee login</a>
+    <a class="text-link" href="index.html">Back to home</a>
+  </main>
 </body>
 </html>
