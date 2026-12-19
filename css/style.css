@@ -570,3 +570,183 @@ body:has(.dashboard-card) .dashboard-actions .action-link:hover {
   body:has(.dashboard-card) { background-attachment:scroll; }
   body:has(.dashboard-card) .dashboard-card { padding:24px 19px; margin:28px auto; }
 }
+
+
+/* =========================================================
+   ABC BANK — PROFESSIONAL RESPONSIVE DESIGN SYSTEM
+   Visual-only refresh. Existing HTML actions, form names,
+   servlet URLs and database behaviour are not changed.
+========================================================= */
+:root {
+  --bank-maroon:#7A1F2B;
+  --bank-navy:#1F3A5F;
+  --bank-ink:#243247;
+  --bank-muted:#68778b;
+  --bank-border:#e3e8ef;
+  --bank-surface:#ffffff;
+  --bank-soft:#f5f7fa;
+}
+html { scroll-behavior:smooth; }
+body {
+  color:var(--bank-ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a,button,input,select,textarea { transition:all .18s ease; }
+
+/* Home and sign-in screens */
+body.auth-page {
+  min-height:100vh;
+  padding:32px 18px;
+  background:
+    linear-gradient(135deg,rgba(15,31,52,.88),rgba(31,58,95,.76) 55%,rgba(91,31,48,.78)),
+    url("../images/bank.jpg") center/cover fixed no-repeat !important;
+}
+.auth-card {
+  width:min(100%,460px);
+  padding:clamp(26px,5vw,42px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:20px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 28px 80px rgba(5,17,33,.28);
+}
+.auth-card h1 { font-size:clamp(27px,4vw,34px);line-height:1.2;letter-spacing:-.6px; }
+.auth-card .muted { font-size:15px; }
+.auth-card form { margin-top:22px; }
+.auth-card input {
+  min-height:48px;
+  border:1px solid #d8e0e9;
+  border-radius:10px;
+  background:#fbfcfe;
+}
+.auth-card input:focus {
+  outline:3px solid rgba(31,58,95,.12);
+  border-color:var(--bank-navy);
+  background:#fff;
+}
+.auth-card button.primary-button { width:100%;min-height:48px;margin-top:12px; }
+.auth-card .text-link { color:var(--bank-navy);font-size:14px; }
+.auth-card .text-link:hover { color:var(--bank-maroon); }
+
+/* Homepage link grid */
+.home-card { width:min(100%,540px); }
+.home-info-section { margin-top:26px;padding-top:22px;border-top:1px solid var(--bank-border); }
+nav.home-info-links { display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%; }
+nav.home-info-links a {
+  display:flex !important;align-items:center;min-height:46px;margin:0 !important;
+  padding:11px 13px;border:1px solid var(--bank-border);border-radius:10px;
+  background:#f8fafc;color:var(--bank-navy) !important;text-decoration:none !important;
+  font-size:13px;font-weight:700;line-height:1.35;white-space:normal;
+}
+nav.home-info-links a:hover { background:#f8eeee;border-color:var(--bank-maroon);color:var(--bank-maroon) !important; }
+
+/* Internal customer and staff application pages */
+body:not(.auth-page):not(.info-page) {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 5% 8%,rgba(31,58,95,.10),transparent 34%),
+    radial-gradient(ellipse at 95% 92%,rgba(122,31,43,.09),transparent 32%),
+    #f3f5f8 !important;
+  color:var(--bank-ink);
+}
+body:not(.auth-page):not(.info-page) .navbar {
+  position:sticky;top:0;z-index:1000;min-height:72px;height:auto;
+  padding:12px clamp(18px,5vw,64px);
+  background:linear-gradient(100deg,#172d49,#1F3A5F);
+  box-shadow:0 5px 22px rgba(17,37,61,.16);
+}
+body:not(.auth-page):not(.info-page) .bankname { color:#fff;font-size:23px;font-weight:800;letter-spacing:1px; }
+body:not(.auth-page):not(.info-page) .navmenu { display:flex;gap:7px;flex-wrap:wrap; }
+body:not(.auth-page):not(.info-page) .navmenu a {
+  margin:0;padding:9px 13px;border-radius:8px;color:#f3f6fa;
+  font-size:14px;font-weight:650;
+}
+body:not(.auth-page):not(.info-page) .navmenu a:hover { background:rgba(255,255,255,.14);color:#fff; }
+body:not(.auth-page):not(.info-page) .container,
+body:not(.auth-page):not(.info-page) .venky {
+  width:min(calc(100% - 36px),960px);
+  margin:42px auto;padding:clamp(24px,4vw,42px);
+  border:1px solid #e5eaf0;border-radius:18px;
+  background:#fff;box-shadow:0 14px 40px rgba(26,46,70,.075);
+  text-align:left;
+}
+body:not(.auth-page):not(.info-page) .container h1,
+body:not(.auth-page):not(.info-page) .venky h1 {
+  color:var(--bank-navy);font-size:clamp(27px,4vw,35px);
+  font-weight:750;letter-spacing:-.5px;line-height:1.2;
+}
+body:not(.auth-page):not(.info-page) .container h2,
+body:not(.auth-page):not(.info-page) .venky h2 { color:var(--bank-navy);font-size:21px; }
+body:not(.auth-page):not(.info-page) .container p,
+body:not(.auth-page):not(.info-page) .venky p { color:var(--bank-muted);line-height:1.7; }
+body:not(.auth-page):not(.info-page) .container label,
+body:not(.auth-page):not(.info-page) .venky label { color:#344258;font-size:14px;font-weight:700; }
+body:not(.auth-page):not(.info-page) .container input,
+body:not(.auth-page):not(.info-page) .container select,
+body:not(.auth-page):not(.info-page) .container textarea,
+body:not(.auth-page):not(.info-page) .venky input,
+body:not(.auth-page):not(.info-page) .venky select,
+body:not(.auth-page):not(.info-page) .venky textarea {
+  min-height:46px;padding:12px 14px;border:1px solid #d7dfe8;border-radius:9px;
+  background:#fbfcfe;color:var(--bank-ink);font-size:15px;
+}
+body:not(.auth-page):not(.info-page) .container input:focus,
+body:not(.auth-page):not(.info-page) .container select:focus,
+body:not(.auth-page):not(.info-page) .container textarea:focus,
+body:not(.auth-page):not(.info-page) .venky input:focus,
+body:not(.auth-page):not(.info-page) .venky select:focus,
+body:not(.auth-page):not(.info-page) .venky textarea:focus {
+  outline:3px solid rgba(31,58,95,.12);border-color:var(--bank-navy);background:#fff;
+}
+body:not(.auth-page):not(.info-page) .container button,
+body:not(.auth-page):not(.info-page) .venky button,
+body:not(.auth-page):not(.info-page) button {
+  min-height:44px;padding:11px 20px;border:0;border-radius:9px;
+  background:var(--bank-maroon);color:#fff;font-size:14px;font-weight:750;
+  box-shadow:0 4px 10px rgba(122,31,43,.12);
+}
+body:not(.auth-page):not(.info-page) button:hover { background:#611923;transform:translateY(-1px); }
+body:not(.auth-page):not(.info-page) table { border:1px solid var(--bank-border);border-radius:10px;overflow:hidden; }
+body:not(.auth-page):not(.info-page) table th { background:var(--bank-navy);font-size:13px;letter-spacing:.2px; }
+body:not(.auth-page):not(.info-page) table td { font-size:14px;line-height:1.5; }
+body:not(.auth-page):not(.info-page) .dashboard-card {
+  width:min(calc(100% - 36px),1060px);margin:42px auto;
+  padding:clamp(26px,4vw,42px);
+}
+body:not(.auth-page):not(.info-page) .dashboard-actions { grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px; }
+body:not(.auth-page):not(.info-page) .dashboard-actions .action-link {
+  min-height:88px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;
+  gap:10px;border:1px solid #e2e7ee;border-radius:12px;background:#fff;
+  color:var(--bank-navy);box-shadow:0 4px 14px rgba(31,58,95,.045);
+}
+body:not(.auth-page):not(.info-page) .dashboard-actions .action-link:hover {
+  transform:translateY(-2px);border-color:var(--bank-maroon);
+  box-shadow:0 10px 22px rgba(31,58,95,.09);
+}
+body:not(.auth-page):not(.info-page) .staff-tag { width:max-content;max-width:100%; }
+
+/* Public information pages */
+body.info-page { background:#f3f5f8 !important; }
+.info-header { background:linear-gradient(100deg,#172d49,#1F3A5F);box-shadow:0 5px 22px rgba(17,37,61,.12); }
+.info-main { margin-top:42px; }
+.info-panel { border-color:#e5eaf0;box-shadow:0 10px 28px rgba(26,46,70,.055); }
+.info-footer { background:#14263e; }
+
+/* Responsive layout */
+@media(max-width:680px) {
+  body.auth-page { padding:18px 12px;background-attachment:scroll !important; }
+  .auth-card { border-radius:16px; }
+  nav.home-info-links { grid-template-columns:1fr; }
+  body:not(.auth-page):not(.info-page) .navbar { align-items:flex-start; }
+  body:not(.auth-page):not(.info-page) .navmenu { width:100%; }
+  body:not(.auth-page):not(.info-page) .container,
+  body:not(.auth-page):not(.info-page) .venky,
+  body:not(.auth-page):not(.info-page) .dashboard-card {
+    width:calc(100% - 24px);margin:22px auto;padding:22px 18px;border-radius:14px;
+  }
+  body:not(.auth-page):not(.info-page) .dashboard-actions { grid-template-columns:1fr; }
+  body:not(.auth-page):not(.info-page) table { display:block;overflow-x:auto;white-space:nowrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important;transition:none !important; }
+}
