@@ -827,3 +827,46 @@ body:has(.dashboard-card) .dashboard-actions .staff-tag {
   }
   body:has(.dashboard-card) { background-attachment:scroll !important; }
 }
+
+
+/* Premium dashboard background — specificity intentionally matches the
+   global body selector above, so the dashboard backdrop wins consistently. */
+body:not(.auth-page):not(.info-page):has(.dashboard-card){
+  min-height:100vh!important;
+  background:
+    radial-gradient(ellipse at 8% 10%,rgba(91,145,190,.34),transparent 34%),
+    radial-gradient(ellipse at 92% 88%,rgba(155,65,82,.28),transparent 34%),
+    linear-gradient(130deg,#0d1c2e 0%,#1c3856 58%,#302638 100%)!important;
+  background-attachment:fixed!important;
+}
+body:not(.auth-page):not(.info-page):has(.dashboard-card) .navbar{
+  background:linear-gradient(100deg,#0d1c2e,#244666)!important;
+}
+body:not(.auth-page):not(.info-page):has(.dashboard-card) .dashboard-card{
+  width:min(calc(100% - 40px),1160px)!important;
+  margin:52px auto!important;padding:clamp(28px,4vw,52px)!important;
+  border:1px solid rgba(255,255,255,.72)!important;border-radius:24px!important;
+  background:rgba(255,255,255,.985)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.25)!important;
+}
+body:not(.auth-page):not(.info-page):has(.dashboard-card) .dashboard-actions{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:16px!important;margin-top:30px!important;
+}
+body:not(.auth-page):not(.info-page):has(.dashboard-card) .action-link{
+  min-height:112px!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;gap:10px!important;padding:21px!important;
+  border:1px solid #e1e7ef!important;border-top:4px solid #244666!important;
+  border-radius:15px!important;background:linear-gradient(155deg,#fff,#f7f9fc)!important;
+  box-shadow:0 8px 22px rgba(25,48,74,.07)!important;
+}
+body:not(.auth-page):not(.info-page):has(.dashboard-card) .action-link:hover{
+  transform:translateY(-4px)!important;border-color:#8a2635!important;
+  border-top-color:#8a2635!important;box-shadow:0 16px 30px rgba(25,48,74,.14)!important;
+}
+@media(max-width:900px){body:not(.auth-page):not(.info-page):has(.dashboard-card) .dashboard-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){
+ body:not(.auth-page):not(.info-page):has(.dashboard-card){background-attachment:scroll!important}
+ body:not(.auth-page):not(.info-page):has(.dashboard-card) .dashboard-card{width:calc(100% - 24px)!important;margin:24px auto!important;padding:24px 18px!important}
+ body:not(.auth-page):not(.info-page):has(.dashboard-card) .dashboard-actions{grid-template-columns:1fr!important}
+}
