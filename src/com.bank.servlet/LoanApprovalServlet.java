@@ -31,20 +31,33 @@ public class LoanApprovalServlet extends HttpServlet {
             +"<main class='container'><p class='eyebrow'>CREDIT OPERATIONS</p><h1>Review loan applications</h1>"
             +"<p>Enter the annual interest rate and repayment period before approving each loan. EMI is calculated using the reducing-balance method.</p>"
             +"<div class='info-note'>Approved loans are credited once. Monthly repayments are collected from the customer's available account balance.</div>"
-            +"<div style='overflow-x:auto'><table><tr><th>Loan ID</th><th>Customer</th><th>Loan type</th><th>Amount</th><th>Applied</th><th>Approval terms and decision</th></tr>");
+            +"<div style='overflow-x:auto'><table><tr><th>Loan ID</th><th>Customer</th><th>Loan type</th><th>Amount</th><th>Applied</th><th>Status &amp; repayment terms</th><th>Action</th></tr>");
         try(Connection c=DBConnection.getConnection();
-            PreparedStatement p=c.prepareStatement("SELECT loan_id,customer_email,loan_type,loan_amount,created_at FROM loan WHERE status='Pending' ORDER BY created_at");
+            PreparedStatement p=c.prepareStatement("SELECT loan_id,customer_email,loan_type,loan_amount,created_at,status,interest_rate,tenure_months,emi_amount,outstanding_balance,next_due_date FROM loan ORDER BY created_at DESC");
             ResultSet r=p.executeQuery()){
+            boolean any=false;
             while(r.next()){
-                long id=r.getLong("loan_id");
-                out.println("<tr><td>"+id+"</td><td>"+esc(r.getString("customer_email"))+"</td><td>"+esc(r.getString("loan_type"))+"</td><td>₹"+r.getBigDecimal("loan_amount")+"</td><td>"+r.getTimestamp("created_at")+"</td><td>"
-                    +"<form method='post' action='LoanApprovalServlet' style='min-width:230px'>"
-                    +"<input type='hidden' name='loanId' value='"+id+"'>"
-                    +"<label>Annual interest rate (%)</label><input type='number' name='interestRate' min='0' max='50' step='0.01' placeholder='e.g. 10.5' required>"
-                    +"<label>Repayment period (months)</label><input type='number' name='tenureMonths' min='1' max='360' placeholder='e.g. 24' required>"
-                    +"<button name='decision' value='Approved'>Approve &amp; credit</button> "
-                    +"<button class='secondary-button' name='decision' value='Rejected' formnovalidate>Reject</button></form></td></tr>");
+                any=true; long id=r.getLong("loan_id"); String status=r.getString("status");
+                out.println("<tr><td>"+id+"</td><td>"+esc(r.getString("customer_email"))+"</td><td>"+esc(r.getString("loan_type"))+"</td><td>₹"+r.getBigDecimal("loan_amount")+"</td><td>"+r.getTimestamp("created_at")+"</td><td><b>"+esc(status)+"</b>");
+                if("Approved".equalsIgnoreCase(status)||"Completed".equalsIgnoreCase(status)){
+                    out.println("<br>Interest: "+r.getBigDecimal("interest_rate")+"% p.a."
+                      +"<br>Tenure: "+r.getInt("tenure_months")+" months"
+                      +"<br>Monthly EMI: ₹"+r.getBigDecimal("emi_amount")
+                      +"<br>Outstanding: ₹"+r.getBigDecimal("outstanding_balance")
+                      +"<br>Next due: "+(r.getDate("next_due_date")==null?"Completed":r.getDate("next_due_date").toString()));
+                }else if("Pending".equalsIgnoreCase(status)){out.println("<br>Awaiting staff decision.");}
+                out.println("</td><td>");
+                if("Pending".equalsIgnoreCase(status)){
+                    out.println("<form method='post' action='LoanApprovalServlet' style='min-width:230px'>"
+                      +"<input type='hidden' name='loanId' value='"+id+"'>"
+                      +"<label>Annual interest rate (%)</label><input type='number' name='interestRate' min='0' max='50' step='0.01' placeholder='e.g. 10.5' required>"
+                      +"<label>Repayment period (months)</label><input type='number' name='tenureMonths' min='1' max='360' placeholder='e.g. 24' required>"
+                      +"<button name='decision' value='Approved'>Approve &amp; credit</button> "
+                      +"<button class='secondary-button' name='decision' value='Rejected' formnovalidate>Reject</button></form>");
+                }else{out.println("<span class='staff-tag'>PROCESSED</span>");}
+                out.println("</td></tr>");
             }
+            if(!any)out.println("<tr><td colspan='7'>No loan applications found.</td></tr>");
         }catch(Exception e){throw new ServletException("Could not load loan applications.",e);}
         out.println("</table></div><p><a class='text-link' href='employee-dashboard.html'>Back to employee dashboard</a></p></main></body></html>");
     }
