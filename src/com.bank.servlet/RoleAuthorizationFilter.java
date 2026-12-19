@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 /** Server-side role enforcement; hiding a page link is never treated as security. */
 @WebFilter(urlPatterns = {
     "/AccountServlet", "/DepositServlet", "/WithdrawServlet", "/TransferServlet",
-    "/LoanServlet", "/TransactionServlet", "/ProfileServlet", "/EmployeeDashboardServlet",
+    "/LoanServlet", "/LoanRepaymentServlet", "/TransactionServlet", "/ProfileServlet", "/EmployeeDashboardServlet",
     "/BlockCardServlet", "/ChangePasswordServlet", "/CustomerComplaintServlet", "/LoanApprovalServlet"
 })
 public class RoleAuthorizationFilter implements Filter {
@@ -33,7 +33,7 @@ public class RoleAuthorizationFilter implements Filter {
 
         boolean customerAllowed = "CUSTOMER".equals(role)
             && ("/TransactionServlet".equals(path) || "/ProfileServlet".equals(path)
-                || "/LoanServlet".equals(path) || "/BlockCardServlet".equals(path)
+                || "/LoanServlet".equals(path) || "/LoanRepaymentServlet".equals(path) || "/BlockCardServlet".equals(path)
                 || "/ChangePasswordServlet".equals(path) || "/CustomerComplaintServlet".equals(path));
         boolean employeeAllowed = "EMPLOYEE".equals(role)
             && ("/AccountServlet".equals(path) || "/DepositServlet".equals(path)
